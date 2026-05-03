@@ -1,0 +1,133 @@
+/* متغيرات الألوان للوضع الافتراضي والظلام */
+:root {
+    --bg-color: #f0f2f5;
+    --text-color: #333;
+    --nav-bg: rgba(255, 255, 255, 0.7); /* تأثير الزجاج */
+    --accent-color: #006cfa;
+}
+
+body.dark {
+    --bg-color: #121212;
+    --text-color: #f1f1f1;
+    --nav-bg: rgba(30, 30, 30, 0.7);
+    --accent-color: #36ed22;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    transition: 0.3s;
+}
+body {
+    background: url('K.jpg') no-repeat center center fixed;
+    background-size: cover;
+}
+/* شريط تقدم القراءة */
+.progress-container {
+    position: fixed;
+    top: 0;
+    z-index: 2000;
+    width: 100%;
+    height: 5px;
+    background: transparent;
+}
+
+.progress-bar {
+    height: 5px;
+    background: var(--accent-color);
+    width: 0%;
+}
+
+/* تنسيق الهيدر وتأثير الزجاج */
+.header {
+    position: fixed;
+    top: 10px;
+    left: 5%;
+    right: 5%;
+    height: 70px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 30px;
+    background: var(--nav-bg);
+    backdrop-filter: blur(15px); /* سر تأثير الزجاج */
+    -webkit-backdrop-filter: blur(15px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 50px;
+    z-index: 1000;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+}
+
+.logo a {
+    font-size: 24px;
+    font-weight: bold;
+    text-decoration: none;
+    color: var(--text-color);
+}
+
+.nav-links {
+    display: flex;
+    list-style: none;
+}
+
+.nav-links li a {
+    margin: 0 15px;
+    text-decoration: none;
+    color: var(--text-color);
+    font-weight: 500;
+    transition: 0.3s;
+}
+
+.nav-links li a:hover {
+    color: var(--accent-color);
+}
+
+.controls {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.dark-light,.hamburger {
+    font-size: 24px;
+    cursor: pointer;
+    color: var(--text-color);
+}
+
+.hamburger {
+    display: none; /* مخفي في الكمبيوتر */
+}
+
+/* الوضع المستجيب (للجوال أقل من 700 بكسل) */
+@media screen and (max-width: 700px) {
+   .hamburger { display: block; }
+    
+   .navbar {
+        position: absolute;
+        top: 80px;
+        right: 0;
+        width: 200px;
+        background: var(--nav-bg);
+        backdrop-filter: blur(20px);
+        border-radius: 20px;
+        padding: 20px;
+        display: none; /* مخفي افتراضيًا */
+        box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+    }
+
+   .navbar.responsive {
+        display: block; /* يظهر عند النقر */
+    }
+
+   .nav-links {
+        flex-direction: column;
+        gap: 20px;
+    }
+}
